@@ -378,6 +378,16 @@ class TestConvertTitle:
         assert result.title_tesim == ["Test Collection Title"]
         assert result.normalized_title_ssm == ["Test Collection Title, 1950"]
     
+    def test_convert_undated_component_title(self):
+        arclight = Arclight(Mock(), [])
+        collection = create_minimal_component()
+        child = create_minimal_component("comp001", "item", "The Playhouse, Hudson, N.Y.")
+        collection.components.append(child)
+
+        result = arclight.convert(collection, "Test Repository")
+
+        assert result.components[0].normalized_title_ssm == ["The Playhouse, Hudson, N.Y."]
+
     def test_convert_title_with_emph(self):
         """Test converting a title with emph tags."""
         mock_solr = Mock()
