@@ -224,8 +224,10 @@ class Arclight():
         # this this empty for components, which I think is fine. v1.4 just uses the title field
         solrDocument.title_filing_ssi = record.title_filing
 
-        if record.title:
+        if record.title and solrDocument.normalized_date_ssm[0]:
             solrDocument.normalized_title_ssm = [f"{solrDocument.title_ssm[0]}, {solrDocument.normalized_date_ssm[0]}"]
+        elif record.title:
+            solrDocument.normalized_title_ssm = [solrDocument.title_ssm[0]]
         else:
             solrDocument.normalized_title_ssm = [solrDocument.normalized_date_ssm[0]]
         solrDocument.component_level_isim = [recursive_level]
